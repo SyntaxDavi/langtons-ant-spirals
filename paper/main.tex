@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\pos}{pos}
+\DeclareMathOperator{\new}{new}
+\emergencystretch=2em
+\title{Growing spirals for Langton's ant:\\ notched outlines and an infinite family}
+\author{Davi Arthur Muller\\ \small Independent researcher, Brazil\\ \small ORCID \href{https://orcid.org/0009-0007-5148-4059}{0009-0007-5148-4059}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gundersen recently gave the first finite board on which Langton's ant never reaches the period-104 highway: it follows a growing square spiral.
+We give a short finite certificate for spirals of this kind and use it in three ways. First, we exhibit finite boards on which the outline of the
+spiral is not a square but has notches of constant size, with 6, 8 or 12 sides (shapes like an L, a T, a staircase and a plus). Second, we prove that the corners
+of the square spiral can be lengthened by repeating a piece of 30 steps, and that four corners with parameters $j_0,j_1,j_2,j_3\ge 0$ fit together whenever $j_0-j_2$ and $j_1-j_3$ are even and half of their
+sum is odd. This gives infinitely many spirals with different growth rates. Third, we give a seed with 233 black squares for the square spiral. The proofs are
+computer-assisted. They were produced mainly by an AI system and have not been formally verified or reviewed by an independent mathematician.
+\end{abstract}
+
+\section{Introduction}
+Langton's ant \cite{Langton} lives on the square grid. On a white square it turns right, on a black square it turns left; it flips the colour of the square and
+steps forward. Its path is always unbounded \cite{BT,GPST}. From every finite board tried for many years it ended up on the \emph{highway}, a path that repeats every 104 steps,
+and it was conjectured that this always happens. In December 2026 Gundersen \cite{Gundersen} gave a counterexample with 741 black squares, on which the ant follows a growing square spiral.
+Morihara \cite{Morihara} gave seeds with 385 and 487 black squares for the same spiral.
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=\textwidth]{spirals.png}
+\caption{Spirals from the boards of Theorem~\ref{thm:boards}, after 330\,000 to 800\,000 steps. Blue: the last lap. Not to a common scale.}
+\label{fig}
+\end{figure}
+
+We show that this spiral is one of many.
+
+\begin{theorem}[Boards]\label{thm:boards}
+There are finite boards with the numbers of black squares given in Table~\ref{tab} from which the ant follows, from some step on, laps $0,1,2,\dots$ of the form
+\begin{equation}\label{lap}
+\text{lap } m \;=\; P^{\,n_0+m}\,W_0\;P^{\,n_1+m}\,W_1\;P^{\,n_2+m}\,W_2\;P^{\,n_3+m}\,W_3 .
+\end{equation}
+Here $P$ is a fixed word of 32 turns, which moves the ant 4 squares forward, and $W_0,\dots,W_3$ are fixed words that depend on the board.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Outline & black squares & sides & lap 0 starts at step & $K$ & $J$\\
+\midrule
+Square & 233 & 4 & 24\,032 & 9 & 9\\
+L & 594 & 6 & 27\,382 & 24 & 24\\
+Plus & 1142 & 12 & 49\,890 & 29 & 29\\
+T & 2888 & 8 & 2\,809 & 72 & 72\\
+Staircase & 3044 & 8 & 3\,045 & 107 & 107\\
+\bottomrule
+\end{tabular}
+\caption{The boards of Theorem~\ref{thm:boards}. Sides: all rails of a lap, growing or constant (from Section~\ref{sec:hyp} on, a side is one of the four growing rails). $K$ and $J$ are the bounds used in the certificates of Section~\ref{sec:cert}.}
+\label{tab}
+\end{table}
+
+For the last four boards some of the words $W_i$ contain further corners, to the left and to the right, joined by rails of constant length. So the outline has notches (Figure~\ref{fig}).
+The notches keep their size, while the four rails $P^{\,n_i+m}$ gain 4 squares per lap. None of these four outlines is ever a square, but seen from far away they look more and more like one.
+
+For the square spiral, let $X$, $Q$ and $Z$ be the words of 190, 30 and 115 turns listed in the appendix, and let
+\[ C_j = X\,Q^{\,j+1}\,Z \qquad (j\ge 0). \]
+The word $Q$ is a slanted rail: it moves the ant 5 squares forward and 1 to the left.
+
+\begin{theorem}[Family]\label{thm:family}
+Let $j_0,j_1,j_2,j_3\ge 0$ be integers, $a=j_0-j_2$ and $b=j_1-j_3$. If $a$ and $b$ are even and $(a+b)/2$ is odd, there are integers $n_0,\dots,n_3$ and a finite board from which the turns of the ant are
+exactly the laps \eqref{lap} with $W_i=C_{j_i}$.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+\begin{enumerate}
+\item[(a)] On all these boards the turns are never eventually periodic. In particular the ant never reaches the highway.
+\item[(b)] Lap $m+1$ lasts 128 steps more than lap $m$. In Theorem~\ref{thm:family} each lap adds exactly $124+4(j_0+j_1+j_2+j_3)$ black squares.
+\item[(c)] In Theorem~\ref{thm:family} the number of black squares after $t$ steps, divided by $\sqrt t$, tends to $\bigl(124+4(j_0+j_1+j_2+j_3)\bigr)/8$. This takes infinitely many values, starting with $132/8$, $140/8$, $148/8$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Suppose that the turns are periodic with period $p$ from some step on. A later rail longer than $p+32$ has both periods $p$ and 32, so by the theorem of Fine and Wilf \cite{FW} it has period $q=\gcd(p,32)$.
+This rail contains a full period of length $p$, so the turns have period $q$, and hence period 32, from that step on. Then the ant moves in one direction forever, 4 squares every 32 steps. But on every lap it runs along sides in four directions.
+(b) The word $P$ has 32 turns, 16 on white and 16 on black, and $C_j$ has $31+4j$ more turns on white than on black. Each turn on white adds a black square and each turn on black removes one.
+(c) By (b), $m$ laps last $64m^2+O(m)$ steps, and within a lap the number of black squares changes by a bounded amount, since $P$ is balanced.
+\end{proof}
+
+We do not claim that the condition on $a$ and $b$ is necessary for every conceivable spiral, nor that 233 is the smallest number of black squares.
+
+\paragraph{What is not new.}
+Ke \cite{Ke} proved in October 2026 that a rail of period 28 and a left corner give an endless aperiodic spiral on a background with infinitely many black squares, so the idea that a rail and a corner give a spiral predates the finite examples.
+The rail $P$ and the left corner come from Gundersen's board; Gundersen credits the geometric idea to Lutfalla's construction \cite{Lutfalla} for an ant with six colours. Gundersen's paper has two corners, of 303 and 363 turns; they are $C_0$ and $C_2$ without one block $P$, and the spiral there is the case $(0,0,0,2)$ of Theorem~\ref{thm:family} up to rotation.
+What we add is the general corner $C_j$, the rule for which corners fit, and the proof.
+Lutfalla's construction gives growing rectangles, and the same paper has a family of highways obtained by repeating a piece; see also \cite{GLR}. Kato and Horihata \cite{KH} saw a spiral with a slanted outline in simulations of a modified ant and proposed to look for one with the ordinary ant.
+Tracks with turns for the ordinary ant, each used once, appear in \cite{GMG,Oishi,Abel}; see \cite{Mal} for more general ants. In the spirals here every corner is used again on each lap.
+We searched papers, preprints, code repositories and web pages on 21 and 22 December 2026 and found no earlier finite spiral with a different outline and no such family. Such a search cannot be complete.
+
+\section{Boards and turn words}
+Write 0 for a turn on white and 1 for a turn on black. Given the starting position and direction, the turns determine the path. A given infinite turn word comes from a finite board if and only if
+\begin{enumerate}
+\item[(i)] the reads of every square alternate between 0 and 1, and
+\item[(ii)] only finitely many squares have first read 1.
+\end{enumerate}
+Indeed, one has to give every square the colour of its first read. So we may forget the board and study the word.
+
+\section{Coordinates and hypotheses}\label{sec:hyp}
+Consider laps of the form \eqref{lap}. \emph{Side} $i$ is the rail $P^{\,n_i+m}$ and \emph{corner} $i$ is the word $W_i$; indices are taken mod 4. Let $F_i$ be the direction in which side $i$ runs. Fix an origin $O$.
+Let $x_i$ be the coordinate along $F_i$ and $y_i$ the coordinate along $F_{i+1}$. The \emph{extended corner} $i$ consists of the last $P$ of side $i$, the word $W_i$ and the first $P$ of side $i+1$.
+We use the following hypotheses, for all laps.
+\begin{itemize}
+\item[(U)] $F_{i+1}$ is to the left of $F_i$, the directions $F_i$ are the same on every lap, and from each lap to the next corner $i$ moves by exactly $2F_i-2F_{i+1}$.
+\item[(C1)] On the extended corner $i$ we have $x_i\ge 4$ and $y_i\le -4$.
+\item[(C2)] On side $i$ we have $y_i\le -4$.
+\end{itemize}
+By (U) we have $x_{i+1}=y_i$ and $y_{i+1}=-x_i$. It is enough to check (U) on laps 0 and 1, and (C1) and (C2) on lap 0. The displacement of a corner between consecutive laps does not depend on the lap, because the blocks $P$ added on the four sides cancel. By (U), from lap to lap $x_i$ grows by 2 and $y_i$ drops by 2 on corner $i$, and $y_i$ drops by 2 on side $i$.
+
+\paragraph{Straight cut.} On side $i$, all squares up to the end of the first block $P$ have $x_i<0$, and all squares from the last block on have $x_i\ge 4$. The second statement is (C1) for corner $i$. The first is (C1) for corner $i-1$, because $x_i=y_{i-1}$.
+Side 0 of lap 0 has no corner before it; there (U), applied backwards from lap 1, gives $x_0\le -2$.
+
+\section{Inserting periods into a rail}
+\begin{lemma}\label{lem:one}
+Let $\pos(s)$ be a passage of the path with a rail on the times $A,\dots,B$: the turns repeat with period $T$ and $\pos(s+T)=\pos(s)+u$ while both times lie in $[A,B]$. Let $g$ be a linear function with $g(u)=e>0$, and let $c$ be such that $g(\pos(s))<c$ for $s<A+T$ and
+$g(\pos(s))\ge c+e$ for $s>B-T$. Insert $N$ periods into the rail and call the new passage $\new(s)$. For a square $z$ let $k(z)$ be $\lfloor (g(z)-c)/e\rfloor$, clamped to $[0,N]$. Then the visits of the new passage to $z$ are, in the same order and with the same turns, the visits of the old passage to $z-k(z)u$.
+\end{lemma}
+\begin{proof}
+For $0\le k\le N$ we have $\new(s)=\pos(s-kT)+ku$ for $A+kT\le s\le B+kT$; for $k=0$ this holds for all $s\le B$, and for $k=N$ it holds for all $s\ge A+NT$. Let $k=k(z)$.
+\begin{itemize}
+\item New visits before $A+kT$ (when $k\ge1$) are at squares of the part before the rail or of its first period, plus $iu$ with $i\le k-1$. There $g<c+e(k-1)<g(z)$.
+\item New visits after $B+kT$ (when $k\le N-1$) are at squares of the last period or of the part after it, plus $iu$ with $i\ge k+1$. There $g\ge c+e(k+2)>g(z)$.
+\item Old visits to $z-ku$ before $A$ (when $k\ge1$) have $g<c$, but $g(z-ku)\ge c$.
+\item Old visits to $z-ku$ after $B$ (when $k\le N-1$) have $g\ge c+e$, but $g(z-ku)<c+e$.
+\end{itemize}
+So none of these occur, and on both sides only the times with $\new(s)=\pos(s-kT)+ku$ are left.
+\end{proof}
+
+\section{The certificate}\label{sec:cert}
+\begin{lemma}\label{lem:lap}
+Assume \textup{(U)}, \textup{(C1)} and \textup{(C2)}. Translate laps $1,2,\dots$ by $2F_0+2F_1$, so that lap 1 starts where lap 0 starts. Then for every square $z$ there is a square $z^*$ such that the visits of laps $1,2,\dots$ to $z$ are the visits of laps $0,1,\dots$ to $z^*$, in the same order, with the same turns, and with every lap number lowered by 1.
+\end{lemma}
+\begin{proof}
+Laps $1,2,\dots$ are laps $0,1,\dots$ with one more $P$ on each side. The inserted displacements $4F_0,4F_1,4F_2,4F_3$ add up to zero. Write $(d,r)=(x_0,y_0)$ and apply Lemma~\ref{lem:one} with the straight cuts to the four passages corner $i-1$, side $i$, corner $i$. A new square $z=(d,r)$ corresponds to the old square $z-\sigma(z)$, where
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+squares $z$ & $\sigma(z)$ & parts that can reach $z$\\
+\midrule
+$r\le0$, $d<0$ & $(0,0)$ & corner 3, sides 0 and 3\\
+$r\le3$, $0\le d\le3$ & $(0,0)$ & side 0\\
+$1\le r\le3$, $d<0$ & $(0,4)$ & side 3\\
+$r\le3$, $d\ge4$ & $(4,0)$ & side 0, corner 0, side 1\\
+$r\ge4$, $d\le0$ & $(0,4)$ & side 2, corner 2, side 3\\
+$r\ge4$, $d\ge1$ & $(4,4)$ & side 1, corner 1, side 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row all listed parts are moved by $\sigma(z)$ at $z$, and by (C1) and (C2) no other part visits $z$ or $z-\sigma(z)$. Here $g=x_i$, $c=0$, $e=4$ and one period is inserted. These do not depend on the lap, so neither does $\sigma$.
+The lemma can be applied repeatedly, because laps $2,3,\dots$ are among laps $1,2,\dots$ and are sent to laps $1,2,\dots$
+\end{proof}
+
+\begin{proposition}[Certificate for a word]\label{prop:word}
+Assume \textup{(U)}, \textup{(C1)} and \textup{(C2)}. Let $K$ be such that no lap $m\ge K$ visits a square of lap 0. Suppose that on laps $0,\dots,K$ the reads of every square alternate, and that every square first visited on lap $K$ is read white. Then the infinite word comes from a finite board.
+\end{proposition}
+\begin{proof}
+Take two consecutive visits to a square, on laps $m'\le m$. By Lemma~\ref{lem:lap}, applied $m'$ times, they correspond to consecutive visits to one square on laps $0$ and $m-m'$. By the choice of $K$ we have $m-m'<K$, so the two reads differ.
+If a square is first visited on lap $m>K$, then Lemma~\ref{lem:lap}, applied $m-K$ times, gives a square first visited on lap $K$, which is read white. So first reads 1 occur only on laps $0,\dots,K-1$.
+\end{proof}
+Such a $K$ is easy to find: on side $i$ and corner $i$ the coordinate $y_i$ drops by 2 per lap, so lap $m$ avoids any given finite set of squares once $y_i$ on these parts is below the minimum of $y_i$ on the set, for $i=0,\dots,3$.
+
+\begin{proposition}[Certificate for a board]\label{prop:board}
+Run the ant on a finite board up to some step $t_0$ and let $\mathcal B$ be the set of black squares at that time. Suppose that laps \eqref{lap}, starting from the position and direction of the ant at $t_0$, satisfy the hypotheses of Proposition~\ref{prop:word} for some $K$, and let $J\ge K$ be such that no lap $m\ge J$ visits a square of $\mathcal B$. If the turns of the ant agree with laps $0,\dots,J-1$, they agree with all laps.
+\end{proposition}
+\begin{proof}
+Suppose that the turns agree up to some read on a lap $m\ge J$. If its square was visited since $t_0$, then its colour is the opposite of the last read, and the predicted reads alternate. If not, the square is not in $\mathcal B$, so it is white, and a square first visited on a lap $m\ge K$ is predicted white.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boards}]
+The program \texttt{verify\_board.py} runs the ant, finds $t_0$, the words $W_i$ and the numbers $n_i$, and checks the hypotheses of Propositions~\ref{prop:word} and~\ref{prop:board}. Table~\ref{tab} lists the values of $t_0$, $K$ and $J$.
+\end{proof}
+
+\section{Stretching a corner}
+From now on $W_i=C_{j_i}$. Put $f_i=x_i+y_i$, so that $f_i$ grows by 6 along each $Q$ of corner $i$.
+
+\begin{lemma}[Slanted cut]\label{lem:cut}
+If $j_i\ge1$, there is a constant $c$ such that on every lap $f_i<c$ on side $i$, on corner $i$ before its slanted rail and on the first period of that rail, and $f_i\ge c+6$ on the last period, on the rest of corner $i$ and on side $i+1$.
+\end{lemma}
+\begin{proof}
+This depends on the words only. The stretch of period 30 starts 61 turns before the end of $X$. Measure $f_i$ from the start of the corner. Up to the end of the first period $f_i\le11$, and from the last period on $f_i\ge12+6j_i$. This is checked by program for $j_i=1,\dots,40$; the case $j_i=1$ is enough, since each further $Q$ adds 6 to everything after it. Take $c=12$.
+On the last block $P$ of side $i$ we have $f_i\le-1$, and earlier blocks have smaller values. Blocks further on along side $i+1$ have larger values. By (U) the value of $f_i$ at the start of the corner is the same on every lap.
+\end{proof}
+
+\begin{lemma}\label{lem:stretch}
+Take laps with $W_i=C_{j_i}$ that come from a finite board and satisfy \textup{(U)}, \textup{(C1)}, \textup{(C2)}, and let $j_i\ge1$. For $\rho\ge1$ replace, on every lap, $j_i$ by $j_i+4\rho$, $n_{i+2}$ by $n_{i+2}+5\rho$ and $n_{i+3}$ by $n_{i+3}+\rho$. The new laps also come from a finite board and satisfy \textup{(U)}, \textup{(C1)}, \textup{(C2)}.
+\end{lemma}
+\begin{proof}
+Rename the sides so that $i=0$. Lap 0 may then begin at another side; this changes nothing, since each part of each lap is treated separately and the straight cut also holds for the first rail.
+Put $(d,r)=(x_0,y_0)$ and $f=f_0$. The inserted displacements add up to $4\rho(5,1)+5\rho(-4,0)+\rho(0,-4)=0$, so the laps still fit together. Split each lap into parts and record how far each part is moved:
+\begin{center}\small
+\begin{tabular}{@{}p{5.1cm}p{4.9cm}l@{}}
+\toprule
+part & position before the change & moved by\\
+\midrule
+$A_0$: corner 3, side 0, corner 0 before its slanted rail & $r\le-4$; if $d\ge0$ then $f<c$ & $(0,0)$\\
+$D$: slanted rail of corner 0 & $d\ge4$, $r\le-4$ & $k(5,1)$, $0\le k\le4\rho$\\
+$A_1$: rest of corner 0, side 1, corner 1 & $d\ge4$; if $r\le0$ then $f\ge c+6$ & $(20\rho,4\rho)$\\
+$S_2$: side 2 & $r\ge4$ & $(20\rho-4k,4\rho)$, $0\le k\le5\rho$\\
+$A_2$: corner 2 & $d\le-4$, $r\ge4$ & $(0,4\rho)$\\
+$S_3$: side 3 & $d\le-4$ & $(0,4\rho-4k)$, $0\le k\le\rho$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We apply Lemma~\ref{lem:one} to three passages of each lap: side 0, corner 0, side 1 with the slanted cut of Lemma~\ref{lem:cut}; and corner 1, side 2, corner 2 and corner 2, side 3, corner 3 with the straight cuts. For every square $z=(d,r)$ visited by the new laps we give an old square $z^*=(d^*,r^*)$ with the same list of reads.
+
+\emph{Case 1: $d<0$, $r>4\rho$.} Only $S_2$, $A_2$ and $S_3$ reach $z$, since $A_1$ and $D$ have $d\ge4$ and $A_0$ has $r\le-4$. Let $z^*=z-(0,4\rho)$. For the cut of $S_2$, the coordinate $x_2$ in the frame before the insertion is $20\rho-d>20\rho$, so $k=5\rho$. For $S_3$ we have $x_3=4\rho-r<0$, so $k=0$. Both give $z^*$. Old visits to $z^*$, which has $d^*<0$ and $r^*>0$, also come only from $S_2$, $A_2$ and $S_3$.
+
+\emph{Case 2: $d<0$, $r\le4\rho$.} Only $S_3$ and $A_0$ reach $z$, since $S_2$ and $A_2$ now have $r\ge4+4\rho$. Let $k$ come from the cut of $S_3$ and $z^*=z-(0,4\rho-4k)$. If $k<\rho$, then $r>0$, so $A_0$ misses $z$, and $-4<r^*\le0$, where only $S_3$ passes. If $k=\rho$, then $z^*=z$ and $r\le0$, and only $S_3$ and $A_0$ pass there, both unmoved.
+
+\emph{Case 3: $d\ge0$, $r>4\rho$.} Only $S_2$ and $A_1$ reach $z$, since $D$ has $r\le-4+4\rho$, and $A_2$ and $S_3$ have $d\le-4$. Let $k$ come from the cut of $S_2$ and $z^*=z-(20\rho-4k,4\rho)$. Here $r^*>0$, so $A_0$ and $D$ miss $z^*$. If $k=0$, then $S_2$ and $A_1$ are moved equally, and $d^*>-4$, where $A_2$ and $S_3$ do not pass. If $0<k<5\rho$, then $-4<d^*\le0$, where only $S_2$ passes, and $d\le20\rho-4$, so $A_1$ misses $z$. If $k=5\rho$, then $d=d^*=0$, and only $S_2$ passes.
+
+\emph{Case 4: $d\ge0$, $r\le4\rho$.} Only $A_0$, $D$ and $A_1$ reach $z$, since $S_2$ has $r\ge4+4\rho$, and $A_2$ and $S_3$ have $d\le-4$. Corner 3, with $d\le-4$, and corner 1, now with $r\ge4+4\rho$, do not reach $z$ either, so all visits belong to the passage side 0, corner 0, side 1. Let $k$ come from the slanted cut and $z^*=z-k(5,1)$.
+If $A_0$ visits $z$, then $f(z)<c$, so $k=0$ and $z^*=z$.
+If $A_1$ visits $z$, then $z-4\rho(5,1)$ is an old square of $A_1$ with $r\le0$, so $f(z)\ge c+6+24\rho$, $k=4\rho$, and $d^*\ge4$, $r^*\le0$.
+If $D$ visits $z$, then by Lemma~\ref{lem:one} $D$ visits $z^*$, so $d^*\ge4$ and $r^*\le-4$.
+In every case $d^*\ge0$ and $r^*\le0$, so $S_2$, $A_2$, $S_3$ and corners 1 and 3 miss $z^*$, and the visits match by Lemma~\ref{lem:one}.
+
+The change does not alter the order of parts or laps, so the visits match in the same order. Hence the reads of every square alternate. The first read of $z$ is the first read of $z^*$, and each $z^*$ serves at most $1+10\rho$ squares $z$. So only finitely many first reads are 1.
+
+Now take the new origin $O'=(0,4\rho)$. The parts $A_0$ and $D$ have $r\le-4+4\rho$; the parts $A_1$, $S_2$ and $A_2$ have moved up by $4\rho$; $A_1$ has moved right by $20\rho$; and $A_2$ and $S_3$ have not moved in $d$. The first block of sides 2 and 3 moves with the corner before it, and the last block with the corner after it. This gives (C1) and (C2). (U) holds because the insertions add up to zero on each lap.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+Up to rotation there are 21 tuples in $\{0,1,2,3,4\}^4$ that satisfy the condition of the theorem. For each of them the program \texttt{verify\_family.py} finds $n_0,\dots,n_3$ and checks (U), (C1), (C2) and Proposition~\ref{prop:word}, with $K=11$ or $12$.
+Now take any tuple that satisfies the condition. Write each $j_i\ge1$ as $t_i+4\rho_i$ with $t_i\in\{1,2,3,4\}$, and put $t_i=0$ if $j_i=0$. Changing one $j_i$ by 4 changes $a$ or $b$ by 4 and $(a+b)/2$ by 2, so $(t_0,\dots,t_3)$ also satisfies the condition and is one of the 21 tuples up to rotation. If it is a proper rotation of one of them, let the ant run on the board of that base case until the required side begins, and start there. The board is still finite. After renaming, the word still has the form \eqref{lap}, with $n_i$ larger by one on the sides that now belong to the next lap, and (U), (C1), (C2) still hold. Apply Lemma~\ref{lem:stretch} to each corner with $\rho_i\ge1$, one after the other.
+\end{proof}
+
+\section{Tests beyond the proofs}
+None of the following is needed for the proofs, and the programs for these tests are not in the repository.
+\begin{itemize}
+\item Two further certificate programs, based on other methods, accept the five boards. Of 264 boards obtained by flipping one square, 241 were seen to reach the highway in simulation; \texttt{verify\_board.py} rejects all 241 and accepts the other 23, which were still spiralling after up to 40 million steps. In a second test, with one to four random squares flipped, it rejected all 1739 boards that reached the highway.
+\item Lemma~\ref{lem:stretch} was compared square by square on about 111\,000 random cases, with two separately written programs, without a difference. Stretching a corner with $j=0$, which Lemma~\ref{lem:cut} does not allow, failed every time.
+\item For twelve random tuples with corners up to 94, boards were built from the words and run in a separate simulator for 1200 laps each, more than 100 million steps. Every turn agreed with \eqref{lap}.
+\end{itemize}
+
+\section*{Code and data}
+Boards and programs: \url{https://github.com/SyntaxDavi/langtons-ant-spirals}. The programs need only Python 3 and run in a few seconds.
+
+\section*{How this work was made}
+The author chose the problem, decided which directions to pursue and directed the work. Claude, an AI system by Anthropic, used through Claude Code, did the searches, wrote the programs, found the boards, produced the proofs and drafted this text. Separate AI agents were asked to refute the proofs. They found no error in the results, but several gaps in the write-up
+and one in an earlier certificate program; these are fixed here. The author has not checked every step of the proofs. There has been no independent human review and no formal verification.
+
+\section*{Acknowledgements}
+This work rests on Benjamin Gundersen's spiral. The 233-square seed was found by running the ant backwards from Gundersen's board; the idea of leaving free the squares whose colour no longer matters is taken from Ryo Morihara's paper. Neither has reviewed or endorsed this text.
+
+\begin{thebibliography}{99}\small
+\bibitem{BT} L.~A. Bunimovich and S.~E. Troubetzkoy, \emph{Recurrence properties of Lorentz lattice gas cellular automata}, J. Stat. Phys. 67 (1992), 289--302.
+\bibitem{FW} N.~J. Fine and H.~S. Wilf, \emph{Uniqueness theorems for periodic functions}, Proc. Amer. Math. Soc. 16 (1965), 109--114.
+\bibitem{GLR} A. Gajardo, V. Lutfalla and M. Rao, \emph{Ants on the highway}, \href{https://arxiv.org/abs/2409.10124}{arXiv:2409.10124} (2024).
+\bibitem{GMG} A. Gajardo, A. Moreira and E. Goles, \emph{Complexity of Langton's ant}, Discrete Appl. Math. 117 (2002), 41--50, \href{https://arxiv.org/abs/nlin/0306022}{arXiv:nlin/0306022}.
+\bibitem{GPST} D. Gale, J. Propp, S. Sutherland and S. Troubetzkoy, \emph{Further travels with my ant}, Math. Intelligencer 17 (1995), no.~3, 48--56, \href{https://arxiv.org/abs/math/9501233}{arXiv:math/9501233}.
+\bibitem{Gundersen} B. Gundersen, \emph{Langton's ant need not build a highway}, \href{https://hexagonmath.org/2612.04270v1}{Hexagon 2612.04270}, \href{https://zenodo.org/records/25382856}{Zenodo 25382856} (2026).
+\bibitem{KH} T. Kato and Y. Horihata, \emph{On the period of Langton's ant with a condition} (in Japanese), \href{https://kosen-sympo.org/entry/files/upload/2022/221309.pdf}{conference abstract}, Yonago College (2022).
+\bibitem{Ke} H. Ke, \emph{Local factor rigidity and mass-defect bounds for Langton's ant}, \href{https://zenodo.org/records/23675965}{Zenodo 23675965} (2026).
+\bibitem{Langton} C.~G. Langton, \emph{Studying artificial life with cellular automata}, Physica D 22 (1986), 120--149.
+\bibitem{Lutfalla} V. Lutfalla, \emph{Sideways on the highways}, \href{https://arxiv.org/abs/2505.05426}{arXiv:2505.05426} (2025).
+\bibitem{Mal} D. Maldonado, A. Gajardo, B. Hellouin de Menibus and A. Moreira, \emph{Nontrivial turmites are Turing-universal}, \href{https://arxiv.org/abs/1702.05547}{arXiv:1702.05547} (2017).
+\bibitem{Morihara} R. Morihara, \emph{Two smaller seeds for the expanding spiral of Langton's ant}, \href{https://hexagonmath.org/2612.04807v1}{Hexagon 2612.04807} (2026).
+\bibitem{Oishi} T. Oishi, \emph{AntCollatz: bounded Collatz computation with a single Langton ant}, \href{https://zenodo.org/records/24939238}{Zenodo 24939238} (2026).
+\bibitem{Abel} Un-Abel-Ian-One, \emph{langtons-ant-lean}, \href{https://github.com/Un-Abel-Ian-One/langtons-ant-lean}{GitHub repository} (2026).
+\end{thebibliography}
+
+\appendix
+\section*{Appendix: the turn words}
+Here 0 is a turn on white (right) and 1 a turn on black (left).
+{\footnotesize
+\begin{verbatim}
+P = 11110100001111010000101111000010
+X = 0001011000011010101010100100111100111100100001000011110100110100111100
+    1111001000010100110101100001101100001100001101000010111100001001000011
+    11010000100001111010100100001111010000100001111010
+Q = 100100001111010000100001111010
+Z = 0001011001011001111001101000010110011001011000011010011010000111101000
+    010111100001011110100001111010000101111000010
+\end{verbatim}
+}
+\end{document}
