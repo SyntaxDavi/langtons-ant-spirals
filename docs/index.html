@@ -95,7 +95,7 @@ a{color:var(--blue)}ul{margin:0;padding:0;list-style:none}li{padding:11px 0;bord
 <div>
 <h2>How few black squares are enough?</h2>
 <p>We started from Gundersen’s board, ran the ant backwards and removed black squares while keeping the spiral. Leaving free the squares whose colour no longer matters is an idea from Ryo Morihara’s paper.</p>
-<p><b>Update, 24 December 2026:</b> 233 is no longer close to the smallest. Peiyuan Cai has published a start with <a href="https://github.com/Peiyuan-Cai/langton-ant-spiral-12">12 black squares</a>. Bartosz Naskręcki keeps a <a href="https://nasqret.github.io/langton/">list of all known starts</a>.</p>
+<p><b>Update, 24 December 2026:</b> 233 is no longer close to the smallest. Yasushi Kawaguchi had already reached 232 shortly before us, and Peiyuan Cai has since published a start with <a href="https://github.com/Peiyuan-Cai/langton-ant-spiral-12">12 black squares</a>. Bartosz Naskręcki keeps a <a href="https://nasqret.github.io/langton/">list of all known starts</a>.</p>
 </div>
 <div>
 <h3>Black squares in the starting board</h3>
@@ -106,10 +106,11 @@ a{color:var(--blue)}ul{margin:0;padding:0;list-style:none}li{padding:11px 0;bord
 <section class="band tint"><div class="in">
 <h2>What has been checked, and what has not</h2>
 <div class="warn"><p><b>Not peer reviewed.</b> No mathematician has read these arguments and nothing here has been formally verified. Please treat the results as claims to be tested.</p></div>
+<p><b>Checked by others:</b> Bartosz Naskręcki’s project <a href="https://nasqret.github.io/langton/">Langton’s ant without a highway</a> has checked our 233 board and our L board with two programs of its own, and both passed. This does not cover the other boards, the proof of the infinite family or the paper as a whole.</p>
 <table class="stack"><thead><tr><th>Claim</th><th>Evidence</th><th>Weak point</th></tr></thead><tbody>
-<tr><td>The 233 board never reaches the highway</td><td>Three certificate programs built on different methods, plus 60 million simulated steps</td><td>Relies on our own programs</td></tr>
+<tr><td>The 233 board never reaches the highway</td><td>Three certificate programs built on different methods, plus 60 million simulated steps. Also passed two programs from Naskręcki’s project</td><td>Checked by programs, not formally verified</td></tr>
 <tr><td>The infinite family of square spirals</td><td>Written proof; 21 base cases certified by three separate programs; an AI referee tried to refute it and could not; over 100,000 random stretches compared square by square with no difference</td><td>No human has reviewed the proof</td></tr>
-<tr><td>The L, T, plus and staircase never reach the highway</td><td><!--FORMAS-->Three certificate programs, plus 100 million simulated steps for each. An AI referee found a gap in the first program; it was fixed and all shapes passed again</td><td><!--FORMAS2-->Relies on our own programs</td></tr>
+<tr><td>The L, T, plus and staircase never reach the highway</td><td><!--FORMAS-->Three certificate programs, plus 100 million simulated steps for each. An AI referee found a gap in the first program; it was fixed and all shapes passed again. The L also passed two programs from Naskręcki’s project</td><td><!--FORMAS2-->The T, plus and staircase rely on our own programs</td></tr>
 <tr><td>These shapes and this family are new</td><td><!--NOVO-->We searched papers, code, forums and pages in several languages and found no earlier finite non-square spiral and no such family. Rails and corners themselves are not new: see the credits</td><td>A search cannot prove that something is new</td></tr>
 </tbody></table>
 </div></section>
@@ -133,6 +134,7 @@ a{color:var(--blue)}ul{margin:0;padding:0;list-style:none}li{padding:11px 0;bord
 <div><h3>This builds directly on</h3><ul>
 <li><b>Benjamin Gundersen</b>: the first board that never reaches the highway, 741 black squares, December 2026. All of our spirals use this rail and left corner, and two corners of the family above (j = 0 and j = 2) already appear in Gundersen’s paper. <a href="https://zenodo.org/records/25382856">Paper</a>, <a href="https://github.com/404RubberDuck/langton-ant">code</a> (MIT licence)</li>
 <li><b>Ryo Morihara</b>: smaller seeds for that spiral, 385 black squares, December 2026. <a href="https://hexagonmath.org/2612.04807v1">Paper</a></li>
+<li><b>Yasushi Kawaguchi</b>: seeds with 239, 236 and 232 black squares, published on 21 and 22 December 2026, shortly before our 233. We did not know of them when we published. <a href="https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919">Post</a></li>
 <li><b>Hao Ke</b>: the first proof that a rail and a corner can make this ant spiral forever, October 2026. It needs infinitely many black squares in place. <a href="https://zenodo.org/records/23675965">Paper</a></li>
 <li><b>Victor Lutfalla</b>: growing rectangles, and families made by repeating one piece, for ants with other rules, 2025. Gundersen credits the geometric idea of the spiral to that construction. <a href="https://arxiv.org/abs/2505.05426">Paper</a></li>
 </ul></div>
@@ -311,7 +313,7 @@ $('copy').onclick=async()=>{let T;if(PRE[preset][0]==='Empty board')T='0 0 0\n.'
 /* ---------- bars ---------- */
 const bars=(id,rows,hot,dg)=>{const m=Math.max(...rows.map(r=>r[1]));$(id).innerHTML=rows.map((r,i)=>`<div class="row${hot(i)?' hot':''}"><span>${r[0]}</span><div><i style="width:${(r[1]/m*78).toFixed(1)}%"></i>${f(r[1],dg??(r[1]<.1?2:1))}</div></div>`).join('')};
 bars('fam',[["(0,0,2,0)", 132], ["(1,0,1,2)", 140], ["(3,1,1,1)", 148], ["(4,4,0,2)", 164], ["(2,5,2,3)", 172], ["(12,3,2,3)", 204], ["(7,11,5,7)", 244]],()=>false,0);
-bars('rec',[['Gundersen',741],['Morihara',385],['this page',233]],i=>i===2,0);
+bars('rec',[['Gundersen',741],['Morihara',385],['Kawaguchi',232],['this page',233]],i=>i===3,0);
 /* ---------- gallery ---------- */
 const GAL=[['quad','Square',4,7e5],['L','L',6,7e5],['cruz','Plus',12,1.1e6],['T','T',8,1.1e6],['escada','Staircase',8,1.1e6]];
 $('gal').innerHTML=GAL.map(([k,n,q])=>`<button><canvas width="440" height="440" aria-hidden="true"></canvas>${n}<small>${f(TB[k][7])} black squares<br>${q} sides</small></button>`).join('');

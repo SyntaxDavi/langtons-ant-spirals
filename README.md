@@ -4,6 +4,9 @@ Finite starting boards on which Langton's ant spirals forever and never reaches 
 
 > **Status: not peer reviewed.** No mathematician has read the arguments and nothing here is formally verified.
 > The work was done almost entirely by an AI. Please treat the results as claims to be tested.
+>
+> **Checked by others:** Bartosz Naskręcki's project [Langton's ant without a highway](https://nasqret.github.io/langton/) has checked the 233 board and the L board
+> with two programs of its own, and both passed. This does not cover the other boards, the proof of claim 2 or the paper as a whole.
 
 Rule used: on white turn right, on black turn left, flip the square, step forward.
 
@@ -47,6 +50,8 @@ did the searching, the programming, the proofs and the writing. Other AI agents 
   (j = 0 and j = 2); its spiral is the case (0, 0, 0, 2). The 233 seed was found by working backwards from that board.
 - **Ryo Morihara** published smaller seeds for that spiral (385 black squares, December 2026):
   [paper](https://hexagonmath.org/2612.04807v1). The idea of leaving free the squares whose colour no longer matters comes from there.
+- **Yasushi Kawaguchi** published seeds with 239, 236 and 232 black squares on 21 and 22 December 2026, shortly before our 233:
+  [post](https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919). We did not know of them when we published.
 - **Hao Ke** proved in October 2026 that a rail and a corner can make this ant spiral forever, on a background with infinitely many black squares:
   [paper](https://zenodo.org/records/23675965). So the idea "rail + corner = spiral" is not ours.
 - **Victor Lutfalla** (2025) built growing rectangles, and families made by repeating one piece, for ants with other rules: [paper](https://arxiv.org/abs/2505.05426).
