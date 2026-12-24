@@ -14,9 +14,10 @@ Rule used: on white turn right, on black turn left, flip the square, step forwar
 2. **An infinite family of square spirals.** Each corner can be lengthened by repeating a 30-step piece. With corner
    counts j0, j1, j2, j3 >= 0 such a spiral exists whenever j0 - j2 and j1 - j3 are even and half of their sum is odd.
    Each lap adds exactly 124 + 4(j0 + j1 + j2 + j3) black squares and lasts 128 steps more than the previous one.
-3. **A smaller seed.** The square spiral from 233 black squares. We do not claim that this is the minimum.
+3. **A smaller seed.** The square spiral from 233 black squares. This is no longer close to the smallest: on 24 December 2026
+   Peiyuan Cai published a start with [12 black squares](https://github.com/Peiyuan-Cai/langton-ant-spiral-12). Bartosz Naskręcki keeps a [list of all known starts](https://nasqret.github.io/langton/).
 
-The proofs are in [the paper](paper/langton-ant-spirals.pdf). The first two claims are Theorems 1 and 2 there.
+The proofs are in [the paper](paper/langton-ant-spirals.pdf), also on Hexagon as [2612.05796](https://hexagonmath.org/2612.05796v1). The first two claims are Theorems 1 and 2 there.
 
 Interactive page: <https://syntaxdavi.github.io/langtons-ant-spirals/>
 
